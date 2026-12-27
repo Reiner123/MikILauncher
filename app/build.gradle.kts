@@ -29,8 +29,8 @@ android {
         // Chromecast with Google TV runs Android TV 12 or later.
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.0.0"
+        versionCode = 6
+        versionName = "1.0.1"
 
         buildConfigField("String", "WEATHER_PLACE", localString("weather.place", ""))
         buildConfigField("double", "WEATHER_LATITUDE", localDouble("weather.latitude"))
