@@ -42,7 +42,8 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          base64 -d <<< "$KEYSTORE_BASE64" > mikilauncher-release.ks
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "MISSING SECRET KEYSTORE_BASE64"; exit 1; fi
+          echo "$KEYSTORE_BASE64" | base64 -d > mikilauncher-release.ks
           cat > keystore.properties <<PROPS
           storeFile=mikilauncher-release.ks
           storePassword=$KEYSTORE_PASSWORD
