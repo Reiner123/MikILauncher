@@ -1,5 +1,5 @@
 /*
- * Glass Home - YouTube link parser (shared).
+ * MikILauncher - YouTube link parser (shared).
  *
  * One dependency-free ES5 file used in three places:
  *   - the TV app (loaded with a <script> tag, exposes window.GHYouTube)
