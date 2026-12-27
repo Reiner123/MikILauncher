@@ -12,7 +12,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/favicon.png">
-<title>MikILauncher</title>
+<title>MikILauncher — управление фото и ярлыками</title>
 <style nonce="{{NONCE}}">
 :root {
   --text: #fff;
@@ -159,11 +159,11 @@ form { display: grid; gap: 10px; }
     <div class="login-card glass">
       <img class="logo" src="/apple-touch-icon.png" alt="">
       <h1>MikILauncher</h1>
-      <p class="hint">Enter the password shown on the TV. To see it, select <b>+</b> at the end of the dock.</p>
+      <p class="hint">Введите пароль, показанный на телевизоре. Чтобы увидеть его, выберите <b>+</b> в конце дока.</p>
       <form id="login-form" autocomplete="on">
         <input type="text" name="username" value="mikilauncher" autocomplete="username" hidden>
-        <input id="login-pw" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Password" required>
-        <button class="btn primary block" id="login-btn" type="submit">Sign in</button>
+        <input id="login-pw" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Пароль" required>
+        <button class="btn primary block" id="login-btn" type="submit">Войти</button>
       </form>
       <p class="msg" id="login-msg" role="alert" aria-live="polite"></p>
     </div>
@@ -175,23 +175,23 @@ form { display: grid; gap: 10px; }
       <span class="addr" id="top-addr"></span>
     </header>
     <nav class="seg" role="tablist">
-      <button type="button" data-tab="photos" role="tab">Photos</button>
-      <button type="button" data-tab="shortcuts" role="tab">Shortcuts</button>
-      <button type="button" data-tab="settings" role="tab">Settings</button>
+      <button type="button" data-tab="photos" role="tab">Фото</button>
+      <button type="button" data-tab="shortcuts" role="tab">Ярлыки</button>
+      <button type="button" data-tab="settings" role="tab">Настройки</button>
     </nav>
 
     <div id="tab-photos" class="tab" hidden>
       <div class="card glass add-photos">
         <label class="btn primary block" for="file-input" id="add-btn">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          Add photos
+          Добавить фото
         </label>
         <input id="file-input" class="visually-hidden" type="file" accept="image/*" multiple>
         <div class="optrow">
-          <span>Portrait photos</span>
+          <span>Портретные фото</span>
           <div class="seg small" id="fit-mode">
-            <button type="button" data-v="fit">Fit</button>
-            <button type="button" data-v="fill">Fill</button>
+            <button type="button" data-v="fit">Вписать</button>
+            <button type="button" data-v="fill">Заполнить</button>
           </div>
         </div>
         <p class="hint" id="fit-hint"></p>
@@ -202,42 +202,42 @@ form { display: grid; gap: 10px; }
       </div>
       <div class="meta"><span id="photo-count"></span><span id="photo-bytes"></span></div>
       <div class="grid" id="grid"></div>
-      <p class="empty" id="photos-empty" hidden>No photos yet. Add some and they join the nature set on the TV.</p>
+      <p class="empty" id="photos-empty" hidden>Пока нет фото. Добавьте — они появятся на телевизоре вместе с природными.</p>
     </div>
 
     <div id="tab-shortcuts" class="tab" hidden>
       <div class="glass sc-list" id="sc-list"></div>
-      <p class="empty glass card" id="sc-empty" hidden>No shortcuts yet. Add a website or a YouTube video below.</p>
+      <p class="empty glass card" id="sc-empty" hidden>Пока нет ярлыков. Добавьте сайт или видео YouTube ниже.</p>
       <div class="card glass">
-        <h2>Add a website</h2>
+        <h2>Добавить сайт</h2>
         <form id="web-form">
           <input id="web-url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="example.com" required>
-          <input id="web-name" type="text" maxlength="40" placeholder="Name on the TV (optional)">
-          <button class="btn primary block" type="submit" id="web-btn">Add website</button>
+          <input id="web-name" type="text" maxlength="40" placeholder="Название на ТВ (необязательно)">
+          <button class="btn primary block" type="submit" id="web-btn">Добавить сайт</button>
         </form>
       </div>
       <div class="card glass">
-        <h2>Add a YouTube video</h2>
+        <h2>Добавить видео YouTube</h2>
         <form id="yt-form">
-          <input id="yt-url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Paste a YouTube link">
+          <input id="yt-url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Вставьте ссылку YouTube">
           <div class="preview" id="yt-preview" hidden>
             <img id="yt-thumb" alt="">
             <div><div class="t" id="yt-title"></div><div class="a" id="yt-meta"></div></div>
           </div>
           <p class="msg" id="yt-msg" aria-live="polite"></p>
-          <button class="btn primary block" type="submit" id="yt-btn" disabled>Add video</button>
+          <button class="btn primary block" type="submit" id="yt-btn" disabled>Добавить видео</button>
         </form>
       </div>
-      <p class="hint">Shortcuts sit after the apps on the TV's dock. On the TV, hold OK on a tile to move or remove it.</p>
+      <p class="hint">Ярлыки находятся после приложений в доке на ТВ. На телевизоре удерживайте OK на плитке, чтобы переместить или удалить её.</p>
     </div>
 
     <div id="tab-settings" class="tab" hidden>
       <div class="card glass">
-        <h2>This TV</h2>
-        <div class="kv"><span>Address</span><b id="set-addr"></b></div>
-        <div class="kv"><span>Your photos</span><b id="set-photos"></b></div>
-        <div class="kv"><span>Space used</span><b id="set-bytes"></b></div>
-        <div class="kv"><span>Shortcuts</span><b id="set-sc"></b></div>
+        <h2>Этот телевизор</h2>
+        <div class="kv"><span>Адрес</span><b id="set-addr"></b></div>
+        <div class="kv"><span>Ваши фото</span><b id="set-photos"></b></div>
+        <div class="kv"><span>Занято места</span><b id="set-bytes"></b></div>
+        <div class="kv"><span>Ярлыки</span><b id="set-sc"></b></div>
       </div>
       <!-- password section removed: LAN-only, no sign-in -->
     </div>
@@ -248,8 +248,8 @@ form { display: grid; gap: 10px; }
   <div class="inner">
     <img id="viewer-img" alt="">
     <div class="buttons">
-      <button class="btn danger" type="button" id="viewer-del">Delete from TV</button>
-      <button class="btn secondary" type="button" id="viewer-close">Done</button>
+      <button class="btn danger" type="button" id="viewer-del">Удалить с ТВ</button>
+      <button class="btn secondary" type="button" id="viewer-close">Готово</button>
     </div>
   </div>
 </div>
@@ -370,11 +370,11 @@ form { display: grid; gap: 10px; }
     clearInterval(lockTimer);
     function tick() {
       var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      if (!left) { clearInterval(lockTimer); btn.disabled = false; msg.className = 'msg'; msg.textContent = 'You can try again now.'; return; }
+      if (!left) { clearInterval(lockTimer); btn.disabled = false; msg.className = 'msg'; msg.textContent = 'Можно попробовать снова.'; return; }
       var m = Math.floor(left / 60);
       var s = left % 60;
       msg.className = 'msg bad';
-      msg.textContent = 'Too many wrong tries. Try again in ' + m + ':' + (s < 10 ? '0' : '') + s + '.';
+      msg.textContent = 'Слишком много попыток. Повторите через ' + m + ':' + (s < 10 ? '0' : '') + s + '.';
     }
     tick();
     lockTimer = setInterval(tick, 1000);
@@ -388,7 +388,7 @@ form { display: grid; gap: 10px; }
     if (!pw) return;
     btn.disabled = true;
     msg.className = 'msg';
-    msg.textContent = 'Checking...';
+    msg.textContent = 'Проверка…';
     api('POST', '/api/login', { password: pw }).then(function (r) {
       btn.disabled = false;
       if (r.status === 200) { $('login-pw').value = ''; msg.textContent = ''; return boot(); }
@@ -396,10 +396,10 @@ form { display: grid; gap: 10px; }
       msg.className = 'msg bad';
       if (r.status === 401) {
         var n = r.data.remaining;
-        msg.textContent = 'Wrong password.' + (n > 0 && n < 4 ? ' ' + n + (n === 1 ? ' try' : ' tries') + ' left before a 5-minute pause.' : '');
-      } else if (r.status === 503) msg.textContent = 'The TV is busy. Try again in a moment.';
-      else if (r.status === 0) msg.textContent = 'Can’t reach the TV. Is it on?';
-      else msg.textContent = 'Something went wrong (' + r.status + ').';
+        msg.textContent = 'Неверный пароль.' + (n > 0 && n < 4 ? ' Осталось попыток: ' + n + '.' : '');
+      } else if (r.status === 503) msg.textContent = 'Телевизор занят. Попробуйте чуть позже.';
+      else if (r.status === 0) msg.textContent = 'Не удаётся связаться с телевизором. Он включён?';
+      else msg.textContent = 'Что-то пошло не так (' + r.status + ').';
     });
   });
 
@@ -429,7 +429,7 @@ form { display: grid; gap: 10px; }
 
   function boot() {
     return api('GET', '/api/me').then(function (r) {
-      if (r.status !== 200) { if (r.status !== 401) { showLogin(); $('login-msg').textContent = r.status === 0 ? 'Can’t reach the TV. Is it on?' : ''; } return; }
+      if (r.status !== 200) { if (r.status !== 401) { showLogin(); $('login-msg').textContent = r.status === 0 ? 'Не удаётся связаться с телевизором. Он включён?' : ''; } return; }
       state.me = r.data;
       state.limits = r.data.limits;
       var addr = r.data.tv && r.data.tv.url ? r.data.tv.url.replace(/^https?:\/\//, '') : location.host;
@@ -448,8 +448,8 @@ form { display: grid; gap: 10px; }
       b.classList.toggle('on', b.getAttribute('data-v') === fitMode);
     });
     $('fit-hint').textContent = fitMode === 'fit'
-      ? 'Photos are resized on this phone to 1920 × 1080 before sending. Portrait photos keep their whole picture, on soft blurred edges.'
-      : 'Photos are resized on this phone to 1920 × 1080 before sending. Portrait photos are cropped to fill the screen.';
+      ? 'Фото уменьшаются на этом телефоне до 1920 × 1080 перед отправкой. Портретные фото сохраняют картинку целиком на мягких размытых краях.'
+      : 'Фото уменьшаются на этом телефоне до 1920 × 1080 перед отправкой. Портретные фото обрезаются, чтобы заполнить экран.';
   }
   Array.prototype.forEach.call(document.querySelectorAll('#fit-mode button'), function (b) {
     b.addEventListener('click', function () { fitMode = b.getAttribute('data-v'); store.set('gh.fit', fitMode); renderFitMode(); });
@@ -501,7 +501,7 @@ form { display: grid; gap: 10px; }
     viewing = p;
     $('viewer-img').src = '/media/photos/' + p.id + '.jpg';
     var del = $('viewer-del');
-    del.textContent = 'Delete from TV';
+    del.textContent = 'Удалить с ТВ';
     del.dataset.armed = '';
     del.dataset.label = '';
     $('viewer').hidden = false;
@@ -516,12 +516,12 @@ form { display: grid; gap: 10px; }
     btn.disabled = true;
     api('DELETE', '/api/photos/' + id).then(function (r) {
       btn.disabled = false;
-      if (r.status !== 200) return toast('Couldn’t delete that photo.');
+      if (r.status !== 200) return toast('Не удалось удалить фото.');
       state.photos = state.photos.filter(function (x) { return x.id !== id; });
       state.limits = r.data.limits || state.limits;
       renderPhotos();
       closeViewer();
-      toast('Photo deleted from the TV.');
+      toast('Фото удалено с телевизора.');
     });
   });
 
@@ -677,7 +677,7 @@ form { display: grid; gap: 10px; }
       var base = i / files.length;
       var step = 1 / files.length;
       i += 1;
-      setProgress('Preparing ' + n + ' of ' + files.length + '…', base);
+      setProgress('Подготовка ' + n + ' из ' + files.length + '…', base);
       var decoded = null;
       var full = null;
       decodeFile(file).then(function (d) {
@@ -688,8 +688,8 @@ form { display: grid; gap: 10px; }
         return toJpeg(c, 0.85).then(function (b) { full = b; return thumbOf(c); })
           .then(function (t) { release(c); return t; });
       }).then(function (thumb) {
-        setProgress('Sending ' + n + ' of ' + files.length + '…', base + step * 0.1);
-        return sendBlob('POST', '/api/photos', full, function (f) { setProgress('Sending ' + n + ' of ' + files.length + '…', base + step * (0.1 + 0.85 * f)); })
+        setProgress('Отправка ' + n + ' из ' + files.length + '…', base + step * 0.1);
+        return sendBlob('POST', '/api/photos', full, function (f) { setProgress('Отправка ' + n + ' из ' + files.length + '…', base + step * (0.1 + 0.85 * f)); })
           .then(function (r) {
             if (r.status === 201) {
               state.photos.unshift(r.data.photo);
@@ -700,8 +700,8 @@ form { display: grid; gap: 10px; }
                 if (t.status === 204) { r.data.photo.thumb = true; }
               });
             }
-            if (r.status === 507) { stopped = 'The TV’s photo space is full (' + (state.limits ? state.limits.maxPhotos + ' photos or ' + mb(state.limits.maxBytes) : 'limit reached') + ').'; return; }
-            if (r.status === 401) { stopped = 'Signed out.'; return; }
+            if (r.status === 507) { stopped = 'Место для фото на ТВ заполнено (' + (state.limits ? state.limits.maxPhotos + ' фото или ' + mb(state.limits.maxBytes) : 'достигнут лимит') + ').'; return; }
+            if (r.status === 401) { stopped = 'Вход выполнен не был.'; return; }
             failed.push(file.name || ('photo ' + n));
           });
       }).catch(function () {
@@ -712,12 +712,12 @@ form { display: grid; gap: 10px; }
     function finish() {
       state.busy = false;
       $('add-btn').removeAttribute('aria-disabled');
-      setProgress(added + ' of ' + files.length + ' added', 1);
+      setProgress('Добавлено ' + added + ' из ' + files.length, 1);
       setTimeout(function () { $('progress').hidden = true; }, 2500);
       renderPhotos();
       if (stopped) toast(stopped, 5000);
-      else if (failed.length) toast(failed.length + (failed.length === 1 ? ' photo' : ' photos') + ' couldn’t be read: ' + failed.slice(0, 2).join(', '), 5000);
-      else toast(added === 1 ? 'Photo added. It shows on the TV next.' : added + ' photos added. They show on the TV next.');
+      else if (failed.length) toast('Не удалось прочитать: ' + failed.length + ' — ' + failed.slice(0, 2).join(', '), 5000);
+      else toast(added === 1 ? 'Фото добавлено. Оно появится на ТВ следующим.' : 'Добавлено фото: ' + added + '. Они появятся на ТВ следующими.');
     }
     next();
   });
@@ -798,12 +798,12 @@ form { display: grid; gap: 10px; }
       del.setAttribute('aria-label', 'Remove');
       del.appendChild(svg('M5 5l10 10M15 5L5 15'));
       del.addEventListener('click', function () {
-        if (!armed(del)) { toast('Tap × again to remove ' + s.name + '.', 2500); return; }
+        if (!armed(del)) { toast('Нажмите × ещё раз, чтобы удалить ' + s.name + '.', 2500); return; }
         api('DELETE', '/api/shortcuts/' + s.id).then(function (r) {
-          if (r.status !== 200) return toast('Couldn’t remove it.');
+          if (r.status !== 200) return toast('Не удалось удалить.');
           state.shortcuts = state.shortcuts.filter(function (x) { return x.id !== s.id; });
           renderShortcuts();
-          toast('Removed from the TV.');
+          toast('Удалено с телевизора.');
         });
       });
       act.appendChild(up);
@@ -822,7 +822,7 @@ form { display: grid; gap: 10px; }
     state.shortcuts = arr;
     renderShortcuts();
     api('POST', '/api/shortcuts/order', { ids: arr.map(function (s) { return s.id; }) }).then(function (r) {
-      if (r.status !== 200) { toast('Couldn’t save the new order.'); loadShortcuts(); }
+      if (r.status !== 200) { toast('Не удалось сохранить новый порядок.'); loadShortcuts(); }
     });
   }
 
@@ -832,7 +832,7 @@ form { display: grid; gap: 10px; }
     name = name.trim();
     if (!name || name === s.name) return;
     api('PATCH', '/api/shortcuts/' + s.id, { name: name }).then(function (r) {
-      if (r.status !== 200) return toast('Couldn’t rename it.');
+      if (r.status !== 200) return toast('Не удалось переименовать.');
       s.name = r.data.shortcut.name;
       renderShortcuts();
     });
@@ -847,7 +847,7 @@ form { display: grid; gap: 10px; }
       $('yt-url').value = url;
       $('web-url').value = '';
       ytChanged();
-      toast('That’s a YouTube link, so it goes in as a video.');
+      toast('Это ссылка YouTube — добавлю как видео.');
       $('yt-url').scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -858,13 +858,13 @@ form { display: grid; gap: 10px; }
       if (r.status === 201) {
         $('web-url').value = '';
         $('web-name').value = '';
-        toast(r.data.shortcut.name + ' added to the TV.');
+        toast(r.data.shortcut.name + ' — добавлено на ТВ.');
         scPoll = 0;
         return loadShortcuts();
       }
-      if (r.status === 400) return toast('That address doesn’t look right.');
-      if (r.status === 507) return toast('That’s the most shortcuts the dock holds.');
-      toast('Couldn’t add it (' + r.status + ').');
+      if (r.status === 400) return toast('Адрес выглядит некорректным.');
+      if (r.status === 507) return toast('В док помещается не больше ярлыков.');
+      toast('Не удалось добавить (' + r.status + ').');
     });
   });
 
@@ -879,7 +879,7 @@ form { display: grid; gap: 10px; }
     clearTimeout(ytTimer);
     ytCurrent = null;
     if (!v) { $('yt-preview').hidden = true; msg.textContent = ''; return; }
-    if (!p) { $('yt-preview').hidden = true; msg.className = 'msg bad'; msg.textContent = 'That isn’t a YouTube video or playlist link.'; return; }
+    if (!p) { $('yt-preview').hidden = true; msg.className = 'msg bad'; msg.textContent = 'Это не ссылка на видео или плейлист YouTube.'; return; }
     msg.className = 'msg';
     msg.textContent = '';
     $('yt-preview').hidden = false;
@@ -914,12 +914,12 @@ form { display: grid; gap: 10px; }
       if (r.status === 201) {
         $('yt-url').value = '';
         ytChanged();
-        toast('Added to the TV.');
+        toast('Добавлено на телевизор.');
         scPoll = 0;
         return loadShortcuts();
       }
-      if (r.status === 507) return toast('That’s the most shortcuts the dock holds.');
-      toast('Couldn’t add it (' + r.status + ').');
+      if (r.status === 507) return toast('В док помещается не больше ярлыков.');
+      toast('Не удалось добавить (' + r.status + ').');
     });
   });
 

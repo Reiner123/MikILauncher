@@ -41,6 +41,9 @@ class PhotoLibrary(private val context: Context) {
     private var playlist: List<Wallpaper> = shuffle(bundled)
     private val fresh = ArrayDeque<File>()
     private var cursor = 0
+    private val _revision = kotlinx.coroutines.flow.MutableStateFlow(0)
+    /** Bumps whenever the mode (or photo set) changes so the backdrop can reload immediately. */
+    val revision: kotlinx.coroutines.flow.StateFlow<Int> = _revision
 
     private fun shuffle(list: List<Wallpaper>) = list.shuffled(Random(LocalDate.now().toEpochDay()))
 
@@ -54,7 +57,13 @@ class PhotoLibrary(private val context: Context) {
         }
         fresh.retainAll(files.toSet())
         uploads = files
-        playlist = shuffle(bundled + files.map { Wallpaper(null, it, "", "") })
+        val src = when (mode) {
+            "bundled" -> bundled
+            "uploads" -> files.map { Wallpaper(null, it, "", "") }
+            else -> bundled + files.map { Wallpaper(null, it, "", "") }
+        }
+        playlist = if (src.isEmpty()) bundled else shuffle(src)
+        _revision.value = _revision.value + 1
     }
 
     /** Mode: "all" = bundled + uploaded, "bundled" = only CC0 photos, "uploads" = only own photos. */
@@ -64,6 +73,9 @@ class PhotoLibrary(private val context: Context) {
     @Synchronized
     fun chooseMode(m: String) {
         mode = m
+        fresh.clear()
+        // Сразу собираем плейлист под выбранный режим. Если список загрузок ещё не
+        // пришёл (uploads == null), «uploads» заполнится позже в setUploads().
         val all = bundled + (uploads ?: emptyList()).map { Wallpaper(null, it, "", "") }
         val src = when (m) {
             "bundled" -> bundled
@@ -72,6 +84,7 @@ class PhotoLibrary(private val context: Context) {
         }
         playlist = if (src.isEmpty()) bundled else shuffle(src)
         cursor = 0
+        _revision.value = _revision.value + 1
     }
 
     /** The photo to show next. */

@@ -39,6 +39,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -365,8 +366,9 @@ private fun Backdrop(
     val frame = remember { mutableLongStateOf(SystemClock.uptimeMillis()) }
     val inFront by rememberUpdatedState(active)
     val paints = remember { Paints() }
+    val photosRev by photos.revision.collectAsState()
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(photosRev) {
         val dm = context.resources.displayMetrics
         var i = 0
         while (true) {
