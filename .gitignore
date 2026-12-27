@@ -1,0 +1,15 @@
+# local secrets
+keystore.properties
+*.keystore
+*.ks
+mikilauncher.properties
+local.properties
+
+# build output
+build/
+app/build/
+.gradle/
+.gradle.kts.swp
+*.iml
+.idea/
+.kotlin/
